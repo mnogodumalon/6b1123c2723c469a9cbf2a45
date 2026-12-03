@@ -1,0 +1,15 @@
+{
+  "StueckelisteDialog.tsx": {
+    "titel": "z. B. Mondscheinsonate",
+    "komponist": "z. B. Ludwig van Beethoven",
+    "epoche": "z. B. Barock, Klassik"
+  },
+  "SaengerinnenUndSaengerDialog.tsx": {
+    "teilnehmer_vorname": "z. B. Anna",
+    "teilnehmer_nachname": "z. B. Müller"
+  },
+  "AbstimmungDialog.tsx": {
+    "teilnehmer": "Welche Sängerin, welcher Sänger?",
+    "stueck": "Welches Stück?"
+  }
+}

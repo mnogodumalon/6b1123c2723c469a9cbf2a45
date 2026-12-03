@@ -1,0 +1,22 @@
+{
+  "entities": {
+    "Stückeliste": {
+      "placeholders_set": 3,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne Zahlen- oder Datumsfelder, daher keine Formeln und keine sinnvollen Standardwerte."
+    },
+    "Sängerinnen und Sänger": {
+      "placeholders_set": 2,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne numerische Felder oder Datumspaare, daher keine Formeln und keine sinnvollen Standardwerte."
+    },
+    "Abstimmung": {
+      "placeholders_set": 2,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Zuordnung von Sänger, Stück und Antwort ohne numerische Felder, daher keine Formeln und keine sinnvollen Standardwerte."
+    }
+  }
+}

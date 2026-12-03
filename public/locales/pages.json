@@ -1,0 +1,25 @@
+{
+  "pages": {
+    "en": {
+      "Abgegebene Stimmen": "Votes Cast",
+      "Abstimmungen von Sängerinnen und Sängern": "Votes from Singers",
+      "Bearbeiten": "Edit",
+      "Ja-Stimmen": "Yes Votes",
+      "Ja-Stimmen je Stück": "Yes Votes per Piece",
+      "Jedes Stück hat mindestens eine Ja-Stimme.": "Every piece has at least one Yes vote.",
+      "Lege die ersten Stücke an, dann kann der Chor abstimmen.": "Add the first pieces, then the choir can vote.",
+      "Link zur Abstimmung": "Voting Link",
+      "Neues Stück": "New Piece",
+      "Noch hat niemand abgestimmt — teile den Link mit dem Chor.": "No one has voted yet — share the link with the choir.",
+      "Stimmlage": "Voice Part",
+      "Stück": "Piece",
+      "Stücke ohne Ja-Stimme": "Pieces without Yes Vote",
+      "Stücke zur Wahl": "Pieces up for Vote",
+      "Sängerinnen und Sänger je Stimmlage": "Singers per Voice Part",
+      "aktueller Stand der Stückeliste": "current status of the piece list",
+      "im Chor erfasst": "registered in the choir",
+      "{0} Abstimmungen sind eingegangen, {1} Stücke haben noch kein Ja.": "{0} votes have been received, {1} pieces still have no Yes."
+    }
+  },
+  "v": 1
+}

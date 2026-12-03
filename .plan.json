@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Der Kammerchor bekommt eine öffentliche Abstimmungsseite für das Repertoire der nächsten Saison. Alle Sängerinnen und Sänger öffnen denselben Link, tragen Vor- und Nachname sowie Stimmlage ein und antworten für jedes Stück in der Stückeliste mit Ja, Nein oder Wenn nötig. Die Seite zeigt je Stück, wie viele mit Ja gestimmt haben, aber nicht wer. Alle Beschriftungen auf der Seite sind deutsch. Die Stückeliste pflegt der Chor selbst; die Seite zeigt immer den aktuellen Stand der Tabelle.",
+    "outside_users": [
+      {
+        "who": "Sängerinnen und Sänger",
+        "does": "tragen ihren Namen und ihre Stimmlage ein und antworten je Stück mit Ja, Nein oder Wenn nötig"
+      }
+    ],
+    "roles": [
+      "Chorleitung / Vorstand (pflegt Stückeliste und wertet aus)",
+      "Sängerinnen und Sänger (stimmen ohne Login ab)"
+    ],
+    "main_tasks": [
+      "Stückeliste pflegen",
+      "Abstimmung der Mitglieder über eine öffentliche Seite einsammeln",
+      "Ja-Stimmen je Stück auswerten"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Chorleitung / Vorstand",
+        "role": "datenverarbeitung",
+        "apps": [
+          "stueckeliste",
+          "saengerinnen_und_saenger",
+          "abstimmung"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [],
+  "public_pages": [
+    {
+      "slug": "repertoire-abstimmung",
+      "purpose": "Alle Sängerinnen und Sänger öffnen denselben Link, tragen Vorname, Nachname und Stimmlage ein und antworten für jedes Stück der aktuellen Stückeliste mit Ja, Nein oder Wenn nötig. Die Seite zeigt je Stück, wie viele mit Ja gestimmt haben, aber nie wer. Alle Beschriftungen sind deutsch.",
+      "designed": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "stueckeliste",
+          "columns": [
+            "titel",
+            "komponist",
+            "epoche",
+            "schwierigkeit"
+          ],
+          "filter": null,
+          "max_records": null
+        },
+        {
+          "entity": "abstimmung",
+          "columns": [
+            "stueck",
+            "antwort"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "antwort",
+                "op": "eq",
+                "value": "ja"
+              }
+            ]
+          },
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "saengerinnen_und_saenger",
+          "fields": {
+            "teilnehmer_vorname": "user",
+            "teilnehmer_nachname": "user",
+            "stimmlage": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [],
+          "previews": []
+        },
+        {
+          "entity": "abstimmung",
+          "fields": {
+            "teilnehmer": "picked",
+            "stueck": "picked",
+            "antwort": "user"
+          },
+          "fixed": {},
+          "multiple": true,
+          "show_when": [],
+          "previews": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": {
+        "voter": {
+          "entity": "saengerinnen_und_saenger",
+          "ref": "teilnehmer",
+          "fields": [
+            "teilnehmer_vorname",
+            "teilnehmer_nachname",
+            "stimmlage"
+          ],
+          "names": [
+            "teilnehmer_vorname",
+            "teilnehmer_nachname"
+          ],
+          "required": [
+            "teilnehmer_vorname",
+            "teilnehmer_nachname",
+            "stimmlage"
+          ],
+          "deviceField": null,
+          "keyField": null
+        },
+        "option": {
+          "entity": "stueckeliste",
+          "parentRef": null,
+          "start": null,
+          "end": null
+        },
+        "answer": {
+          "entity": "abstimmung",
+          "optionRef": "stueck",
+          "parentRef": null,
+          "choice": "antwort",
+          "names": [],
+          "fields": [],
+          "deviceField": null,
+          "keyField": null,
+          "listed": true
+        },
+        "yes": "ja",
+        "maybe": "wenn_noetig",
+        "parent": null
+      },
+      "entry": null,
+      "brief": "# Public page `repertoire-abstimmung`\nAlle Sängerinnen und Sänger öffnen denselben Link, tragen Vorname, Nachname und Stimmlage ein und antworten für jedes Stück der aktuellen Stückeliste mit Ja, Nein oder Wenn nötig. Die Seite zeigt je Stück, wie viele mit Ja gestimmt haben, aber nie wer. Alle Beschriftungen sind deutsch.\n\n## Lists (declare exactly these in the surface)\n- `stueckeliste`: columns `titel`, `komponist`, `epoche`, `schwierigkeit`\n- `abstimmung`: columns `stueck`, `antwort`, filter {\"mode\": \"all\", \"conditions\": [{\"field\": \"antwort\", \"op\": \"eq\", \"value\": \"ja\"}]}\n\n## Creates (declare exactly these in the surface)\n- `saengerinnen_und_saenger`: visitor fields `teilnehmer_vorname`, `teilnehmer_nachname`, `stimmlage`\n- `abstimmung`: visitor fields `teilnehmer`, `stueck`, `antwort`\n\n## The vote is a block — wire it, do not build it (OptionVote, EF-61)\n- This page is a VOTE: every visitor answers each `stueckeliste` with one `antwort` and types . The input, the table of everybody, the state after sending and the returning visitor are ONE block of the layer. Render exactly:\n  ```tsx\n  import { VOTES } from '@/lib/journey';\n  import { OptionVote } from '@/components/blocks/OptionVote';\n  <OptionVote port={port} vote={VOTES['repertoire-abstimmung']} parentId={linkedId} draftKey=\"repertoire-abstimmung\" />\n  ```\n- The block does, and you must NOT rebuild: on a phone a LIST of option cards with a three-part choice with text (no table to fill in, no sideways swiping), on a wide screen the matrix with the input as its last row; one row per submission; exactly one „Beliebteste“; after sending the form is GONE (thanks, the person's own answers, „Weitere Person eintragen“ as a small second button); the device remembers the vote; the same name again asks first; a closed record shows the result only; offline is saved and sent once; the fresh check at send.\n- So in this page: NO `useJourneySubmit`, NO `useStepForm`, no vote buttons, no table, no `submissionsOf`, no `topOne`, no thank-you state of your own. You write the shell and the head: `<PublicShell title=… description=…>`, the linked record's title/description above the block, the invalid-link and loading states (`<LoadProblem>` before the record is there).\n- `texts={{ thanks, another, send }}` and `optionTitle={o => ({ title, subtitle })}` are the only knobs — use them only when the owner's words ask for other wording.\n\n## Availability — mechanical, write nothing for it\nA picker (`useRecordSearch`) never offers a record another record already takes (a booked slot) — the layer leaves it out. To SHOW booked periods, call `useOccupancy(port, '<entity>')` and hand `blocked` to AvailabilityRangePicker; the integration gives the page exactly that read (dates or the reference, never who booked). Never declare a list of bookings with names or contacts to work availability out yourself.\n\nPublish: never from here — every page starts as a draft; the owner publishes it under Verwaltung → Öffentliche Seiten after the build (the plan wishes it published)\n"
+    }
+  ],
+  "tools": [],
+  "covered_by_platform": [
+    {
+      "wish": "Stückeliste selbst pflegen (Titel, Komponist, Epoche, Schwierigkeit)",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Ergebnisse der Abstimmung als Tabelle einsehen",
+      "feature": "list_page"
+    },
+    {
+      "wish": "Anzahl der Antworten je Stück intern auswerten",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {},
+  "dashboard": {
+    "focus": [
+      "Ja-Stimmen je Stück",
+      "Anzahl der abgegebenen Stimmen",
+      "Anzahl der Sängerinnen und Sänger je Stimmlage"
+    ],
+    "hints": [
+      "Die öffentliche Seite zeigt nur die Zahl der Ja-Antworten, nie Namen",
+      "Neue Stücke in der Stückeliste erscheinen automatisch auf der Abstimmungsseite"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}
